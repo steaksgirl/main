@@ -1,3 +1,11 @@
+---
+policy_number: POL-2026-001
+line_of_business: commercial_property
+state: IL
+document_type: policy
+effective_date: 2026-01-01
+---
+
 Commercial Property Coverage Form
 
 Policy Form: CP-2026
