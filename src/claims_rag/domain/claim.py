@@ -10,3 +10,4 @@ class Claim(BaseModel):
     description: str
     claimed_amount: float = Field(ge=0)
     state: str | None = None
+    line_of_business: str | None = None

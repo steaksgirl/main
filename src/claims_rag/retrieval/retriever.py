@@ -19,5 +19,10 @@ class Retriever:
         self.store.add(chunks) # Add the chunks to the vector store
         return len(chunks)
 
-    def retrieve(self, query: str, limit: int = 5) -> list[DocumentChunk]:
-        return self.store.search(query, limit)
+    def retrieve(
+            self, 
+            query: str, 
+            limit: int = 5,
+            filters: dict[str, str] | None = None
+    ) -> list[DocumentChunk]:
+        return self.store.search(query, limit, filters)
