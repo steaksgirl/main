@@ -31,7 +31,21 @@ def chunk_document(document: Document, size: int = 800, overlap: int = 120) -> l
             metadata=document.metadata
         ))
 
-        start = end
-        
+        if end == len(text):
+            break
+
+        # Calculate the proposed next starting position.
+        next_start = max(start + 1, end - overlap)
+
+        # Move forward to a word boundary if we're inside a word.
+        while next_start < end and not text[next_start].isspace():
+            next_start += 1
+
+        # If no word boundary was found, use character-based overlap.
+        if next_start >= end:
+            next_start = end - overlap
+
+        start = next_start
+
     return chunks
 

@@ -61,7 +61,11 @@ def test_chunker_preserves_overlap() -> None:
         category="policies",
     )
 
-    # Check that the last five characters of the first chunk match the first five characters of the second chunk.
     chunks = chunk_document(document, size=25, overlap=5)
 
-    assert chunks[0].text.endswith(chunks[1].text[:5])
+    # Check that the chunks preserve word boundaries
+    assert [chunk.text for chunk in chunks] == [
+        "The insured reports",
+        "reports water damage to",
+        "damage to the building",
+    ]
